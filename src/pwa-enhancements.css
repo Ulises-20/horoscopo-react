@@ -1,0 +1,107 @@
+/* PWA Styles - Mejoras para la aplicación web progresiva */
+
+/* Ocultar la barra de direcciones en dispositivos móviles */
+@media (display-mode: standalone) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Ajustes para cuando la app está instalada */
+  .app {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);  
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Mejoras para pantallas táctiles */
+@media (pointer: coarse) {
+  .submit-btn,
+  .ReloadPrompt-toast-button,
+  .ReloadPrompt-toast-button-close {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .form-group input {
+    min-height: 44px;
+  }
+}
+
+/* Modo oscuro del sistema */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-color: #ffd700;
+    --bg-overlay: rgba(255, 215, 0, 0.05);
+  }
+}
+
+/* Animación de instalación PWA */
+.pwa-install-prompt {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+  font-weight: 600;
+  z-index: 1000;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Optimizaciones para rendimiento */
+.zodiac-symbol {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.zodiac-result {
+  contain: layout style paint;
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .zodiac-result,
+  .submit-btn,
+  .ReloadPrompt-toast-button {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Estados de foco mejorados para navegación con teclado */
+.form-group input:focus,
+.submit-btn:focus,
+.ReloadPrompt-toast-button:focus {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}
+
+/* Mejoras para impresión */
+@media print {
+  .ReloadPrompt-container {
+    display: none;
+  }
+  
+  .submit-btn {
+    background: #ffd700 !important;
+  }
+}
